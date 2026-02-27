@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Duplicate Detector | AI-Powered Question Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Smart Duplicate Detector</h1>
+            </div>
+            <p class="subtitle">Analyze semantic similarity using Random Forest & XGBoost</p>
+        </header>
+
+        <main>
+            <div class="input-card">
+                <div class="input-group">
+                    <label for="question1">Reference Question</label>
+                    <textarea id="question1" placeholder="e.g., How can I learn Python effectively?"
+                        rows="2"></textarea>
+                </div>
+
+                <div class="input-divider">
+                    <span>VS</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="question2">Target Question</label>
+                    <textarea id="question2" placeholder="e.g., What is the best way to master Python?"
+                        rows="2"></textarea>
+                </div>
+
+                <button id="checkBtn" onclick="checkDuplicate()">
+                    <span class="btn-text">Check Similarity</span>
+                    <span id="btnLoader" class="loader hidden"></span>
+                </button>
+            </div>
+
+            <div id="resultCard" class="result-card hidden">
+                <div class="overall-status">
+                    <h2 id="predictionResult">Positive Match</h2>
+                    <p id="predictionSubtext">High probability of duplicate content</p>
+                    <div class="confidence-badge">
+                        <span id="overallConfidence">92%</span> Accuracy
+                    </div>
+                </div>
+
+                <div id="aiReasoningBlock" class="reasoning-card">
+                    <div class="reasoning-header">
+                        <span class="reasoning-icon">🧠</span>
+                        <h3>AI Identification Logic</h3>
+                    </div>
+                    <p id="aiReasoningText">Analyzing question patterns...</p>
+                </div>
+
+                <div class="model-comparison">
+                    <div class="model-stat">
+                        <div class="model-header">
+                            <span class="model-name">Random Forest Score</span>
+                            <span id="rfScore" class="score-val">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="rfProgress" class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="model-stat">
+                        <div class="model-header">
+                            <span class="model-name">XGBoost Score</span>
+                            <span id="xgbScore" class="score-val">94%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="xgbProgress" class="progress-fill" style="width: 94%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-label">Word Share</span>
+                        <span id="featWordShare" class="feature-val">0.75</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">Fuzzy Ratio</span>
+                        <span id="featFuzzRatio" class="feature-val">85</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">Partial Ratio</span>
+                        <span id="featPartialRatio" class="feature-val">90</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-label">Token Set</span>
+                        <span id="featTokenSet" class="feature-val">94</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Duplicate Detection System | Powered by ML</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
